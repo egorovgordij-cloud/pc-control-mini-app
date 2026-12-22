@@ -81,6 +81,12 @@
     document.getElementById('cancel').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', event => { if (event.target === modal) modal.classList.remove('open'); });
     document.getElementById('confirm-shutdown').addEventListener('click', () => { modal.classList.remove('open'); submit('shutdown'); });
+    document.getElementById('wake').addEventListener('click', event => {
+      if (tg && typeof tg.openLink === 'function') {
+        event.preventDefault();
+        tg.openLink(event.currentTarget.href);
+      }
+    });
     document.getElementById('status').addEventListener('click', () => submit('status'));
     document.getElementById('info').addEventListener('click', () => notify('Домашняя панель управления'));
   </script>
