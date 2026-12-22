@@ -43,10 +43,10 @@
     </button>
     <button class="action wake" id="wake" type="button">
       <span class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z" stroke-linejoin="round"/></svg></span>
-      <span class="action-copy"><span class="action-title">Включить компьютер</span><span class="action-desc">Отправить сигнал Wake-on-LAN</span></span><span class="arrow">›</span>
+      <span class="action-copy"><span class="action-title">Включить компьютер</span><span class="action-desc">Открыть WoL на iPhone</span></span><span class="arrow">›</span>
     </button>
 
-    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01" stroke-linecap="round"/></svg><span>Для включения выключенного ПК нужны включённый Wake-on-LAN и устройство в домашней сети, которое отправит сигнал.</span></div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01" stroke-linecap="round"/></svg><span>На iPhone нужен RemoteBoot WOL. Добавьте в нём компьютер с именем PC и MAC-адресом Ethernet.</span></div>
     <div class="footer">Панель доступна только вашему Telegram аккаунту</div>
   </main>
 
@@ -81,7 +81,16 @@
     document.getElementById('cancel').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', event => { if (event.target === modal) modal.classList.remove('open'); });
     document.getElementById('confirm-shutdown').addEventListener('click', () => { modal.classList.remove('open'); submit('shutdown'); });
-    document.getElementById('wake').addEventListener('click', () => submit('wake'));
+    document.getElementById('wake').addEventListener('click', () => {
+      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        // RemoteBoot's documented URL scheme wakes the saved device named PC.
+        window.location.href = 'rboot://PC/';
+      } else {
+        submit('wake');
+      }
+    });
     document.getElementById('status').addEventListener('click', () => submit('status'));
     document.getElementById('info').addEventListener('click', () => notify('Домашняя панель управления'));
   </script>
