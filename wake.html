@@ -22,14 +22,13 @@
     <h1>Включение компьютера</h1>
     <p>Нажми кнопку, чтобы открыть RemoteBoot WOL и отправить сигнал компьютеру <strong>PC</strong>.</p>
     <a class="launch" href="rboot://PC/">Открыть RemoteBoot WOL</a>
-    <a class="install" href="https://apps.apple.com/us/app/remoteboot-wol/id310369182">Установить RemoteBoot WOL</a>
-    <p class="hint">Если приложение открылось, но ПК не проснулся, вернись в RemoteBoot и нажми BOOT selected items.</p>
+    <p class="hint">Если страница открыта в Telegram, нажми кнопку ещё раз после перехода в Safari. Если ПК не проснулся, вернись в RemoteBoot и нажми BOOT selected items.</p>
   </main>
   <script>
     const telegramApp = window.Telegram && window.Telegram.WebApp;
     const launchButton = document.querySelector('.launch');
     launchButton.addEventListener('click', event => {
-      if (telegramApp && telegramApp.initData && typeof telegramApp.openLink === 'function') {
+      if (telegramApp && typeof telegramApp.openLink === 'function') {
         event.preventDefault();
         telegramApp.openLink(window.location.href);
       }
