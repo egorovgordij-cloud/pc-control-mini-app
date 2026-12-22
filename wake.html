@@ -28,7 +28,7 @@
     const telegramApp = window.Telegram && window.Telegram.WebApp;
     const launchButton = document.querySelector('.launch');
     launchButton.addEventListener('click', event => {
-      if (telegramApp && typeof telegramApp.openLink === 'function') {
+      if (telegramApp && telegramApp.platform === 'ios' && typeof telegramApp.openLink === 'function') {
         event.preventDefault();
         telegramApp.openLink(window.location.href);
       }
