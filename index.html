@@ -85,8 +85,12 @@
       const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       if (isIOS) {
-        // RemoteBoot's documented URL scheme wakes the saved device named PC.
-        window.location.href = 'rboot://PC/';
+        const handoffUrl = new URL('wake.html', window.location.href).toString();
+        if (tg && typeof tg.openLink === 'function') {
+          tg.openLink(handoffUrl);
+        } else {
+          window.location.href = handoffUrl;
+        }
       } else {
         submit('wake');
       }
